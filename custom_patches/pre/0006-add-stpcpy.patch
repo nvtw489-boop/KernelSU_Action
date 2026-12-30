@@ -1,6 +1,7 @@
 --- a/lib/string.c
 +++ b/lib/string.c
-@@ -95,6 +95,22 @@
+@@ -93,7 +93,23 @@
+ 		/* nothing */;
  	return tmp;
  }
  EXPORT_SYMBOL(strcpy);
