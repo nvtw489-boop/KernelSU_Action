@@ -1,16 +1,36 @@
+Add stpcpy() to the cezanne tree.
+
+The Xiaomi 4.14 drop carries backported tty / configfs / netfilter code that
+calls stpcpy(), but neither include/linux/string.h declares it nor lib/string.c
+implements it, so vmlinux fails to link with "undefined symbol: stpcpy".
+
 --- a/include/linux/string.h
 +++ b/include/linux/string.h
-@@ -20,5 +20,13 @@
- 
+@@ -21,6 +21,9 @@
  #ifndef __HAVE_ARCH_STRCPY
  extern char * strcpy(char *,const char *);
  #endif
-+
-+static inline char *stpcpy(char *dest, const char *src)
++#ifndef __HAVE_ARCH_STPCPY
++extern char * stpcpy(char *, const char *);
++#endif
+ #ifndef __HAVE_ARCH_STRNCPY
+ extern char * strncpy(char *,const char *, __kernel_size_t);
+ #endif
+--- a/lib/string.c
++++ b/lib/string.c
+@@ -95,5 +95,15 @@
+ }
+ EXPORT_SYMBOL(strcpy);
+ #endif
+ 
++#ifndef __HAVE_ARCH_STPCPY
++char *stpcpy(char *dest, const char *src)
 +{
-+	while ((*dest++ = *src++) != '\0')
-+		;
-+	return dest - 1;
++    while ((*dest++ = *src++) != '\0')
++        /* nothing */;
++    return dest - 1;
 +}
++EXPORT_SYMBOL(stpcpy);
++#endif
 +
  #ifndef __HAVE_ARCH_STRNCPY
