@@ -1,0 +1,14 @@
+--- a/arch/arm64/kernel/vdso/gettimeofday.S
++++ b/arch/arm64/kernel/vdso/gettimeofday.S
+@@ -116,10 +116,10 @@
+ 	.endm
+ 
+-	.macro clock_gettime_return, shift=0
++	.macro clock_gettime_return shift=0
+ 	.if \shift == 1
+ 	lsr	x11, x11, x12
+ 	.endif
+ 	stp	x10, x11, [x1, #TSPEC_TV_SEC]
+ 	mov	x0, xzr
+ 	ret
+ 	.endm
