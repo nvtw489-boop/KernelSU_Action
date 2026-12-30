@@ -1,0 +1,33 @@
+--- a/lib/string.c
++++ b/lib/string.c
+@@ -95,6 +95,22 @@
+ 	return tmp;
+ }
+ EXPORT_SYMBOL(strcpy);
+ #endif
+ 
++/**
++ * stpcpy - Copy a NULL terminated string, return pointer to the end
++ * @dest: Where to copy the string to
++ * @src: Where to copy the string from
++ */
++char *stpcpy(char *dest, const char *src)
++{
++	char *tmp = dest;
++
++	while ((*dest++ = *src++) != '\0')
++		/* nothing */;
++	return dest - 1;
++}
++EXPORT_SYMBOL(stpcpy);
++
+ #ifndef __HAVE_ARCH_STRNCPY
+--- a/include/linux/string.h
++++ b/include/linux/string.h
+@@ -20,5 +20,6 @@
+ 
+ #ifndef __HAVE_ARCH_STRCPY
+ extern char * strcpy(char *,const char *);
+ #endif
++extern char * stpcpy(char *, const char *);
+ #ifndef __HAVE_ARCH_STRNCPY
